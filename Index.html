@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নেত্রকোণা সরকারি মহিলা কলেজ</title>
+    <!-- Supabase CDN যুক্ত করা হয়েছে -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976D2;
+            --secondary: #4CAF50;
+            --accent: #FF9800;
+            --light: #f0f2f5;
+            --dark: #333;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        body { 
+            font-family: 'SolaimanLipi', 'AdorshoLipi', Arial, sans-serif; 
+            margin: 0; 
+            padding-bottom: 70px; 
+            background-color: var(--light); 
+            color: var(--dark); 
+            line-height: 1.6;
+        }
+        
+        .top-header { 
+            background: linear-gradient(135deg, var(--primary) 0%, #0D47A1 100%);
+            color: white; 
+            padding: 15px 20px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 24px;
+        }
+        
+        .main-content { 
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+            padding: 25px 20px; 
+            margin: 10px; 
+            border-radius: 15px; 
+            box-shadow: var(--card-shadow);
+            position: relative; 
+            z-index: 2; 
+            text-align: center; 
+        }
+        
+        .main-content h1 { 
+            color: var(--primary); 
+            font-size: clamp(22px, 6vw, 26px); 
+            line-height: 1.3; 
+            margin: 0;
+            padding: 0;
+        }
+
+        .establishment-date {
+            font-size: 16px;
+            color: #555;
+            margin: 5px 0 10px 0;
+        }
+        
+        .date-time-container {
+            font-size: 14px;
+            font-weight: normal;
+            color: var(--dark);
+            background-color: #e3f2fd;
+            padding: 8px;
+            border-radius: 8px;
+            margin: 0 auto 25px auto;
+            max-width: 300px;
+            border: 1px solid #bbdefb;
+        }
+        
+        .menu-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px; 
+        }
+        
+        .menu-button { 
+            background: linear-gradient(135deg, var(--primary) 0%, #1565C0 100%);
+            color: white; 
+            padding: 16px 12px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            text-align: center; 
+            font-size: clamp(16px, 4vw, 18px); 
+            font-weight: bold; 
+            line-height: 1.3;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .menu-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+        
+        .menu-button:active {
+            transform: translateY(0);
+        }
+        
+        .content-section-wrapper { 
+            display: none; 
+            padding: 20px 10px;
+            animation: fadeIn 0.5s; 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .content-section-inner { 
+            background-color: #ffffff; 
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+        
+        .content-section-inner h2 { 
+            color: var(--primary); 
+            border-bottom: 3px solid var(--accent); 
+            padding-bottom: 12px; 
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card { 
+            background: linear-gradient(to bottom, #ffffff 0%, #f9f9f9 100%);
+            border: 1px solid #e0e0e0; 
+            border-left: 5px solid var(--primary); 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3, .card h4 { 
+            margin: 0 0 8px 0;
+            font-size: 1rem; 
+            color: #0d47a1; 
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card p { 
+            margin: 4px 0;
+            color: #555; 
+            line-height: 1.5; 
+            font-size: 0.875rem;
+        }
+        
+        .card p strong { 
+            color: #333; 
+            font-weight: 600;
+            margin-right: 5px;
+            flex-shrink: 0; 
+            display: inline-flex; 
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card p i, .card h4 i {
+            font-size: 0.8rem; 
+            min-width: 15px; 
+            text-align: center;
+        }
+        
+        .card a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+        
+        .card a:hover {
+            color: #0D47A1;
+            text-decoration: underline;
+        }
+
+        .card a[href^="tel:"] {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .person-photo {
+            width: 80px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+            float: left;
+            margin-bottom: 10px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .divider { 
+            border-bottom: 1px solid #eee; 
+            margin: 25px 0; 
+        }
+        
+        .placeholder { 
+            padding: 50px 20px; 
+            text-align: center; 
+            border: 2px dashed #ccc; 
+            border-radius: 10px; 
+            background-color: #fafafa; 
+            color: #777;
+            margin: 20px 0;
+        }
+        
+        .placeholder i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .bottom-nav { 
+            position: fixed; 
+            left: 0; 
+            bottom: 0; 
+            width: 100%; 
+            background-color: #ffffff; 
+            border-top: 1px solid #e0e0e0; 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 10px 0; 
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .footer { 
+            background: linear-gradient(135deg, #f1f1f1 0%, #e9e9e9 100%);
+            color: #444; 
+            text-align: center; 
+            padding: 12px 0; 
+            font-size: 13px; 
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .nav-button { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            color: var(--primary); 
+            font-size: 13px; 
+            flex-grow: 1;
+            transition: all 0.2s;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        
+        .nav-button:hover {
+            background-color: rgba(25, 118, 210, 0.1);
+        }
+        
+        .nav-button svg { 
+            width: 28px; 
+            height: 28px; 
+            fill: var(--primary); 
+            margin-bottom: 4px; 
+        }
+        
+        #toast-notification { 
+            visibility: hidden; 
+            min-width: 280px; 
+            background-color: #333; 
+            color: #fff; 
+            text-align: center; 
+            border-radius: 8px; 
+            padding: 16px; 
+            position: fixed; 
+            z-index: 101; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            top: 30px; 
+            font-size: 16px; 
+            opacity: 0; 
+            transition: opacity 0.5s, top 0.5s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #toast-notification.show { 
+            visibility: visible; 
+            opacity: 1; 
+            top: 50px; 
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .department-header {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .department-header h3 {
+            margin: 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .teacher-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .notice-file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        .notice-file-link:hover {
+            color: #3d8b40;
+            text-decoration: underline;
+        }
+        .notice-file-link i {
+            font-size: 1rem;
+        }
+        
+        .pdf-viewer-container {
+            width: 100%;
+            min-height: 600px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: #f8f8f8;
+            padding: 15px;
+        }
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .pdf-download-link {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .pdf-download-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+            .teacher-cards {
+                grid-template-columns: 1fr;
+            }
+            .content-section-inner {
+                padding: 15px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .card p {
+                white-space: normal;
+            }
+            .person-photo {
+                float: none;
+                margin: 0 auto 15px auto;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-screen">
+        <div class="top-header"></div>
+        
+        <div class="main-content">
+            <h1>নেত্রকোণা সরকারি মহিলা কলেজ</h1>
+            <p class="establishment-date">স্থাপিত: ১৯৮৬ খ্রি.</p>
+            <div class="date-time-container" id="currentDateTime"></div>
+            
+            <div class="menu-container">
+                <button class="menu-button" onclick="showContent('college-admin')"><i class="fas fa-landmark"></i> কলেজ প্রশাসন</button>
+                <button class="menu-button" onclick="showContent('teacher-council')"><i class="fas fa-users"></i> শিক্ষক পরিষদ</button>
+                <button class="menu-button" onclick="showContent('academic-depts')"><i class="fas fa-graduation-cap"></i> একাডেমিক বিভাগ</button>
+                <button class="menu-button" onclick="showContent('staff-3-4')"><i class="fas fa-user-tie"></i> তৃতীয়/চতুর্থ শ্রেণির কর্মচারী</button>
+                <button class="menu-button" onclick="showContent('hostel-staff')"><i class="fas fa-hotel"></i> হোস্টেল কর্মচারী</button>
+                <button class="menu-button" onclick="showContent('former-staff')"><i class="fas fa-history"></i> প্রাক্তন শিক্ষক/কর্মচারী</button>
+                <button class="menu-button" onclick="showContent('academic-calendar')"><i class="fas fa-calendar-alt"></i> একাডেমিক ক্যালেন্ডার</button>
+                <button class="menu-button" onclick="showContent('notice-general')"><i class="fas fa-bullhorn"></i> নোটিশ</button>
+                <button class="menu-button" onclick="showTeacherNotice()"><i class="fas fa-chalkboard-teacher"></i> নোটিশ (শিক্ষক)</button>
+            </div>
+            
+            <div class="footer">
+                Developed by<br>Mohammad Nurul Amin<br>Mobile: 01734508732
+            </div>
+        </div>
+    </div>
+
+    <div id="content-container" class="content-section-wrapper"></div>
+    <div id="toast-notification"></div>
+
+    <div id="data-storage" style="display:none;">
+        <div id="college-admin"><div class="content-section-inner"><h2><i class="fas fa-landmark"></i> কলেজ প্রশাসন</h2><div class="data-container"></div></div></div>
+        <div id="teacher-council"><div class="content-section-inner"><h2><i class="fas fa-users"></i> শিক্ষক পরিষদ</h2><div class="data-container"></div></div></div>
+        <div id="academic-depts"><div class="content-section-inner"><h2><i class="fas fa-graduation-cap"></i> একাডেমিক বিভাগ</h2><div class="data-container"></div></div></div>
+        <div id="staff-3-4"><div class="content-section-inner"><h2><i class="fas fa-user-tie"></i> তৃতীয়/চতুর্থ শ্রেণির কর্মচারী</h2><div class="data-container"></div></div></div>
+        <div id="hostel-staff"><div class="content-section-inner"><h2><i class="fas fa-hotel"></i> হোস্টেল কর্মচারী</h2><div class="data-container"></div></div></div>
+        <div id="former-staff"><div class="content-section-inner"><h2><i class="fas fa-history"></i> প্রাক্তন শিক্ষক/কর্মচারী</h2><div class="data-container"></div></div></div>
+        <div id="academic-calendar"><div class="content-section-inner"><h2><i class="fas fa-calendar-alt"></i> একাডেমিক ক্যালেন্ডার</h2><div class="data-container"></div></div></div>
+        <div id="notice-general"><div class="content-section-inner"><h2><i class="fas fa-bullhorn"></i> নোটিশ</h2><div class="data-container"></div></div></div>
+        <div id="notice-teacher"><div class="content-section-inner"><h2><i class="fas fa-chalkboard-teacher"></i> নোটিশ (শিক্ষক)</h2><div class="data-container"></div></div></div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-button" onclick="goHome()"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>হোম</span></button>
+        <button class="nav-button" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span>পিছনে</span></button>
+        <button class="nav-button" onclick="exitApp()"><svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span>বন্ধ করুন</span></button>
+    </div>
+
+<script>
+    // Supabase Configuration
+    const SUPABASE_URL = 'https://xqgbofejclaonqncifou.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZ2JvZmVqY2xhb25xbmNpZm91Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY3NDA3OTQsImV4cCI6MjA3MjMxNjc5NH0.7VIzfKBx1ltOVEe6XJVLzGWgyvupg9JCIYboxeBGdOY';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let mainScreen;
+    let contentContainer;
+    let dataStorage;
+    let currentDateTime;
+
+    function updateDateTime() {
+        const now = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        };
+        if (currentDateTime) {
+            currentDateTime.textContent = now.toLocaleDateString('bn-BD', options);
+        }
+    }
+    
+    function showToast(message, icon = 'info') {
+        const toast = document.getElementById("toast-notification");
+        const iconClass = icon === 'success' ? 'fas fa-check-circle' : 
+                         icon === 'error' ? 'fas fa-exclamation-circle' : 
+                         'fas fa-info-circle';
+        
+        toast.innerHTML = `<i class="${iconClass}"></i> ${message}`;
+        toast.className = "show";
+        
+        setTimeout(() => { 
+            toast.className = toast.className.replace("show", ""); 
+        }, 3000);
+    }
+
+    async function renderPersonList(collectionName, containerId, createCardHtml) {
+        const container = document.querySelector(`#${containerId} .data-container`);
+        if (!container) return;
+        
+        container.innerHTML = `<div class="loading"><div class="loading-spinner"></div></div>`;
+        
+        try {
+            const { data, error } = await supabase.from(collectionName).select('*').order('name', { ascending: true });
+            if (error) throw error;
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="card"><p>কোনো তথ্য পাওয়া যায়নি।</p></div>';
+                return;
+            }
+            
+            let finalHtml = '';
+            data.forEach(person => {
+                finalHtml += createCardHtml(person);
+            });
+            container.innerHTML = finalHtml;
+
+        } catch (error) {
+            console.error(`Error fetching ${collectionName}:`, error);
+            container.innerHTML = `<div class="card"><p>তথ্য লোড করতে সমস্যা হয়েছে: ${error.message}</p></div>`;
+            showToast(`তথ্য লোড করতে সমস্যা হয়েছে: ${error.message}`, 'error');
+        }
+    }
+
+    async function loadAcademicData() {
+        const container = document.querySelector('#academic-depts .data-container');
+        if (!container) return;
+        
+        container.innerHTML = `<div class="loading"><div class="loading-spinner"></div></div>`;
+        
+        try {
+            const { data, error } = await supabase.from('teachers').select('*').order('department', { ascending: true }).order('name', { ascending: true });
+            if (error) throw error;
+
+            const departments = {};
+            data.forEach(teacher => {
+                if (!departments[teacher.department]) {
+                    departments[teacher.department] = [];
+                }
+                departments[teacher.department].push(teacher);
+            });
+
+            if (Object.keys(departments).length === 0) {
+                container.innerHTML = '<div class="card"><p>কোনো তথ্য পাওয়া যায়নি।</p></div>';
+                return;
+            }
+
+            let finalHtml = '';
+            for (const deptName in departments) {
+                finalHtml += `
+                <div class="department-header" onclick="toggleDepartment('${deptName.replace(/\s+/g, '-')}')">
+                    <h3><i class="fas fa-book-open"></i> ${deptName}</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="teacher-cards" id="${deptName.replace(/\s+/g, '-')}" style="display: none;">
+                `;
+                
+                departments[deptName].forEach(teacher => {
+                    finalHtml += `
+                    <div class="card">
+                        ${teacher.photo_url ? `<img src="${teacher.photo_url}" class="person-photo" alt="${teacher.name}">` : ''}
+                        <h4><i class="fas fa-user-graduate"></i> ${teacher.name}</h4>
+                        <p><strong><i class="fas fa-user-tag"></i> পদবী:</strong> ${teacher.designation || 'N/A'}</p>
+                        <p><strong><i class="fas fa-id-card"></i> আইডি নং:</strong> ${teacher.id_no || 'N/A'}</p>
+                        <p><strong><i class="fas fa-layer-group"></i> বিসিএস ব্যাচ:</strong> ${teacher.bcs || 'N/A'}</p>
+                        <p><strong><i class="fas fa-calendar-day"></i> কলেজে যোগদানের তাং:</strong> ${teacher.joining_date || 'N/A'}</p>
+                        ${teacher.mobile ? `<p><a href="tel:${teacher.mobile}"><i class="fas fa-phone"></i> ${teacher.mobile}</a></p>` : ''}
+                        <div style="clear: both;"></div>
+                    </div>`;
+                });
+                
+                finalHtml += `</div><div class="divider"></div>`;
+            }
+            container.innerHTML = finalHtml;
+        } catch (error) {
+            console.error("Error fetching teachers:", error);
+            container.innerHTML = `<div class="card"><p>তথ্য লোড করতে সমস্যা হয়েছে: ${error.message}</p></div>`;
+            showToast(`শিক্ষক তথ্য লোড করতে সমস্যা হয়েছে: ${error.message}`, 'error');
+        }
+    }
+
+    function toggleDepartment(deptId) {
+        const department = document.getElementById(deptId);
+        if (department) {
+            const icon = department.previousElementSibling.querySelector('.fa-chevron-down, .fa-chevron-up');
+            if (department.style.display === 'none' || department.style.display === '') {
+                department.style.display = 'grid';
+                if (icon) icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                department.style.display = 'none';
+                if (icon) icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+    }
+
+    async function loadNotices(type, containerId) {
+        const container = document.querySelector(`#${containerId} .data-container`);
+        if (!container) return;
+        container.innerHTML = `<div class="loading"><div class="loading-spinner"></div></div>`;
+        
+        try {
+            const { data, error } = await supabase.from('notices').select('*').eq('type', type).order('created_at', { ascending: false });
+            if (error) throw error;
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="card"><p>কোনো নতুন নোটিশ নেই।</p></div>';
+                return;
+            }
+            
+            let finalHtml = '';
+            data.forEach(notice => {
+                const date = notice.created_at ? new Date(notice.created_at).toLocaleDateString('bn-BD') : 'তারহীন';
+                const fileLink = notice.file_url ? 
+                    `<a href="${notice.file_url}" target="_blank" class="notice-file-link"><i class="fas fa-file-alt"></i> ${notice.file_name || 'ফাইল ডাউনলোড করুন'}</a>` : 
+                    '';
+                
+                finalHtml += `
+                <div class="card">
+                    <h4><i class="fas fa-bullhorn"></i> ${notice.title}</h4>
+                    <p style="white-space: normal;"><strong><i class="fas fa-calendar"></i> তারিখ:</strong> ${date}</p>
+                    <p style="white-space: normal;">${notice.details}</p>
+                    ${fileLink}
+                </div>`;
+            });
+            container.innerHTML = finalHtml;
+
+        } catch (error) {
+            console.error(`Error fetching notices:`, error);
+            container.innerHTML = `<div class="card"><p>নোটিশ লোড করতে সমস্যা হয়েছে: ${error.message}</p></div>`;
+            showToast(`নোটিশ লোড করতে সমস্যা হয়েছে: ${error.message}`, 'error');
+        }
+    }
+
+    async function showAcademicCalendar() {
+        const container = document.querySelector('#academic-calendar .data-container');
+        if (!container) return;
+        container.innerHTML = `<div class="loading"><div class="loading-spinner"></div></div>`;
+
+        try {
+            const { data, error } = await supabase.from('academic_calendar_data').select('*').order('uploaded_at', { ascending: false }).limit(1);
+            if (error) throw error;
+
+            if (data.length === 0 || !data[0].file_url) {
+                container.innerHTML = '<div class="placeholder"><i class="far fa-calendar-plus"></i><p>কোনো একাডেমিক ক্যালেন্ডার পাওয়া যায়নি।</p></div>';
+                return;
+            }
+
+            const calendar = data[0];
+            const fileLink = `<a href="${calendar.file_url}" target="_blank" class="pdf-download-link"><i class="fas fa-download"></i> ${calendar.file_name || 'ক্যালেন্ডার PDF ডাউনলোড করুন'}</a>`;
+            
+            container.innerHTML = `
+                <div class="pdf-viewer-container">
+                    <iframe src="${calendar.file_url}" style="width:100%; height:100%;" frameborder="0"></iframe>
+                    ${fileLink}
+                </div>
+            `;
+        } catch (error) {
+            console.error("Error fetching academic calendar:", error);
+            container.innerHTML = `<div class="card"><p>একাডেমিক ক্যালেন্ডার লোড করতে সমস্যা হয়েছে: ${error.message}</p></div>`;
+            showToast(`একাডেমিক ক্যালেন্ডার লোড করতে সমস্যা হয়েছে: ${error.message}`, 'error');
+        }
+    }
+
+    const createPersonCard = (p, iconClass, joiningLabel) => `
+    <div class="card">
+        ${p.photo_url ? `<img src="${p.photo_url}" class="person-photo" alt="${p.name}">` : ''}
+        <h4><i class="${iconClass}"></i> ${p.name}</h4>
+        <p><strong><i class="fas fa-user-tag"></i> পদবী:</strong> ${p.designation || 'N/A'}</p>
+        ${p.id_no ? `<p><strong><i class="fas fa-id-card"></i> আইডি নং:</strong> ${p.id_no || 'N/A'}</p>` : ''}
+        ${p.bcs ? `<p><strong><i class="fas fa-layer-group"></i> বিসিএস ব্যাচ:</strong> ${p.bcs || 'N/A'}</p>` : ''}
+        ${p.subject ? `<p><strong><i class="fas fa-book"></i> বিষয়:</strong> ${p.subject || 'N/A'}</p>` : ''}
+        ${p.retirement_date ? `<p><strong><i class="fas fa-calendar-times"></i> বদলি/অবসরের তারিখ:</strong> ${p.retirement_date || 'N/A'}</p>` : ''}
+        ${p.joining_date ? `<p><strong><i class="fas fa-calendar-day"></i> ${joiningLabel}:</strong> ${p.joining_date || 'N/A'}</p>` : ''}
+        ${p.mobile ? `<p><a href="tel:${p.mobile}"><i class="fas fa-phone"></i> ${p.mobile}</a></p>` : ''}
+        <div style="clear: both;"></div>
+    </div>`;
+
+    const adminCard = (p) => createPersonCard(p, 'fas fa-user-tie', 'কলেজে যোগদানের তাং');
+    const teacherCouncilCard = (p) => createPersonCard(p, 'fas fa-users', 'দায়িত্ব গ্রহণের তারিখ');
+    const staffCard = (p) => createPersonCard(p, 'fas fa-user', 'যোগদানের তাং');
+    const formerStaffCard = (p) => createPersonCard(p, 'fas fa-user-clock', 'কলেজে যোগদানের তাং');
+
+    window.showContent = function(sectionId) {
+        const currentMainScreen = document.getElementById('main-screen');
+        const currentContentContainer = document.getElementById('content-container');
+
+        if (!currentMainScreen || !currentContentContainer) {
+            console.error("DOM elements not initialized yet in showContent.");
+            setTimeout(() => window.showContent(sectionId), 50);
+            return;
+        }
+
+        currentMainScreen.style.display = 'none';
+        const sectionToShow = document.getElementById(sectionId);
+        if (sectionToShow) {
+            currentContentContainer.innerHTML = '';
+            currentContentContainer.appendChild(sectionToShow.cloneNode(true));
+            currentContentContainer.style.display = 'block';
+
+            // Special handling for content loading based on sectionId
+            if (sectionId === 'academic-depts') {
+                loadAcademicData();
+            } else if (sectionId === 'academic-calendar') {
+                showAcademicCalendar();
+            } else if (sectionId === 'notice-general') {
+                loadNotices('general', 'notice-general');
+            } else if (sectionId === 'notice-teacher') {
+                loadNotices('teacher', 'notice-teacher');
+            } else { 
+                const collectionName = sectionId.replace(/-/g, '_');
+                const cardCreator = 
+                    sectionId === 'college-admin' ? adminCard :
+                    sectionId === 'teacher-council' ? teacherCouncilCard :
+                    sectionId === 'staff-3-4' ? staffCard :
+                    sectionId === 'hostel-staff' ? staffCard :
+                    sectionId === 'former-staff' ? formerStaffCard : null;
+                
+                if (cardCreator) {
+                    renderPersonList(collectionName, sectionId, cardCreator);
+                }
+            }
+        }
+    };
+
+    window.showTeacherNotice = function() {
+        const password = prompt("শিক্ষক নোটিশ দেখার জন্য পাসওয়ার্ড দিন:", "");
+        if (password === "NGWMC") { 
+            window.showContent('notice-teacher');
+        } else if (password) { 
+            showToast("ভুল পাসওয়ার্ড!", "error"); 
+        }
+    };
+
+    window.goHome = function() {
+        const currentMainScreen = document.getElementById('main-screen');
+        const currentContentContainer = document.getElementById('content-container');
+        if (currentMainScreen) { 
+            currentMainScreen.style.display = 'block';
+        }
+        if (currentContentContainer) { 
+            currentContentContainer.innerHTML = '';
+            currentContentContainer.style.display = 'none';
+        }
+    };
+
+    window.goBack = function() {
+        const currentContentContainer = document.getElementById('content-container');
+        if (currentContentContainer && currentContentContainer.style.display === 'block') { 
+            window.goHome();
+        } else { 
+            window.exitApp();
+        }
+    };
+    
+    window.exitApp = function() { 
+        if (confirm("আপনি কি অ্যাপ থেকে বের হতে চান?")) {
+            showToast("অ্যাপটি বন্ধ করা হচ্ছে। আপনি এখন ব্রাউজার ট্যাব/উইন্ডো বন্ধ করতে পারেন।", "info");
+        }
+    };
+
+    // *** START: এখানে মূল পরিবর্তন করা হয়েছে ***
+    window.onload = () => {
+        // প্রথমে সকল প্রয়োজনীয় HTML এলিমেন্টগুলোকে ভেরিয়েবলে নেওয়া হচ্ছে
+        mainScreen = document.getElementById('main-screen');
+        contentContainer = document.getElementById('content-container');
+        dataStorage = document.getElementById('data-storage');
+        currentDateTime = document.getElementById('currentDateTime');
+
+        // এখন ঘড়ি চালু করার জন্য ফাংশনগুলো কল করা হচ্ছে
+        updateDateTime(); // পেজ লোড হওয়ার সাথে সাথে যেন তারিখ ও সময় দেখা যায়।
+        setInterval(updateDateTime, 1000); // প্রতি সেকেন্ডে ঘড়িটি আপডেট করার জন্য।
+        
+        // সবশেষে একটি স্বাগত বার্তা দেখানো হচ্ছে
+        showToast("অ্যাপটি চালু হয়েছে!", "success");
+    };
+    // *** END: পরিবর্তন এখানেই শেষ ***
+</script>
+
+</body>
+</html>
